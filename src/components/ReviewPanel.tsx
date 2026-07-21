@@ -12,7 +12,7 @@ interface ReviewPanelProps {
 }
 
 export function ReviewPanel({ categories, products }: ReviewPanelProps) {
-  const { items, setItemQuantity } = useBundleStore()
+  const { items, setItemQuantity, saveToLocalStorage } = useBundleStore()
 
   const { subtotal, originalTotal, savings } = calculateTotals(items, products)
 
@@ -20,6 +20,7 @@ export function ReviewPanel({ categories, products }: ReviewPanelProps) {
 
   const handleSaveSystem = () => {
     // Show styled toast instead of native alert
+    saveToLocalStorage()
     setShowToast(true)
     setTimeout(() => setShowToast(false), 3000)
   }
